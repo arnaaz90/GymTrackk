@@ -1,3 +1,4 @@
+import RoutineViewer from "./pages/RoutineViewer";
 import { useState } from "react";
 
 import Home from "./pages/Home";
@@ -18,25 +19,67 @@ export default function App() {
 
   switch(page){
 
-    case "workout":
-      content = <Workout setPage={setPage}/>;
-      break;
+  case "workout":
+    content = <Workout setPage={setPage}/>;
+    break;
 
+  case "free":
+    content = <FreeWorkout setPage={setPage}/>;
+    break;
 
-    case "free":
-      content = <FreeWorkout setPage={setPage}/>;
-      break;
+  case "trainings":
+    content = <Trainings setPage={setPage}/>;
+    break;
 
+  case "routine-monday":
+    content = (
+      <RoutineViewer
+        day="Lunes"
+        setPage={setPage}
+      />
+    );
+    break;
 
-    case "trainings":
-      content = <Trainings setPage={setPage}/>;
-      break;
+  case "routine-tuesday":
+    content = (
+      <RoutineViewer
+        day="Martes"
+        setPage={setPage}
+      />
+    );
+    break;
 
+  case "routine-wednesday":
+    content = (
+      <RoutineViewer
+        day="Miércoles"
+        setPage={setPage}
+      />
+    );
+    break;
 
-    default:
-      content = <Home setPage={setPage}/>;
+  case "routine-thursday":
+    content = (
+      <RoutineViewer
+        day="Jueves"
+        setPage={setPage}
+      />
+    );
+    break;
 
-  }
+  case "routine-friday":
+    content = (
+      <RoutineViewer
+        day="Viernes"
+        setPage={setPage}
+      />
+    );
+    break;
+
+  default:
+    content = <Home setPage={setPage}/>;
+
+}
 
 
   return (
