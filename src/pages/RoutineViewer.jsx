@@ -1,6 +1,5 @@
 import PageHeader from "../components/PageHeader";
 import routine from "../data/routine";
-import exercises from "../data/exercises";
 
 import {
   ArrowLeft,
@@ -8,24 +7,35 @@ import {
   Image,
   BookOpen,
   TriangleAlert,
-  Repeat,
-  Play,
-  Wrench
+  Wrench,
 } from "lucide-react";
 
 
-export default function RoutineViewer({ day, routineId, setPage }) {
+export default function RoutineViewer({ day, setPage }) {
 
 
-  const workout = routine[routineId];
+  const days = {
+    "Lunes": "monday",
+    "Martes": "tuesday",
+    "Miércoles": "wednesday",
+    "Jueves": "thursday",
+    "Viernes": "friday",
+  };
+
+
+  const workout = routine[days[day]];
 
 
   if (!workout) {
 
     return (
-      <div className="p-6 text-white">
+
+      <div className="min-h-screen bg-zinc-950 text-white p-6">
+
         Rutina no encontrada
+
       </div>
+
     );
 
   }
@@ -40,13 +50,9 @@ export default function RoutineViewer({ day, routineId, setPage }) {
       <div className="max-w-md mx-auto">
 
 
-
         <button
-
           onClick={() => setPage("trainings")}
-
-          className="flex items-center gap-2 text-zinc-400 hover:text-white transition mb-6"
-
+          className="flex items-center gap-2 text-zinc-400 hover:text-white mb-6"
         >
 
           <ArrowLeft size={18}/>
@@ -57,89 +63,58 @@ export default function RoutineViewer({ day, routineId, setPage }) {
 
 
 
-
-
         <PageHeader
-
-          title={day}
-
-          subtitle={workout.name}
-
+          title={workout.name}
+          subtitle="Rutina del día"
           icon={<Dumbbell size={30}/>}
-
         />
 
 
 
-
-
-        {workout.exercises.map((item,index)=>{
-
-
-          const exercise = exercises[item.id];
+        <div className="mt-8 space-y-5">
 
 
 
-          if(!exercise) return null;
-
-
-
-          return (
+          {workout.exercises.map((exercise,index)=>(
 
 
             <div
-
               key={index}
-
-              className="bg-zinc-900 rounded-3xl p-6 mt-6"
-
+              className="bg-zinc-900 rounded-3xl p-6"
             >
 
 
-
-              <h2 className="text-2xl font-bold">
-
+              <h2 className="text-2xl font-black">
                 {exercise.name}
-
               </h2>
 
 
 
-              <p className="text-green-400 mt-2">
-
-                {exercise.primaryMuscle}
-
+              <p className="text-green-400 mt-1">
+                {exercise.muscle}
               </p>
-
-
 
 
 
               <p className="text-zinc-400 mt-2">
-
-                {item.sets} series · {item.reps} reps
-
+                {exercise.sets} series · {exercise.reps} reps
               </p>
 
 
 
 
+              <div className="mt-5 h-44 rounded-2xl bg-zinc-800 flex flex-col items-center justify-center">
 
-              <div className="mt-6 h-52 rounded-2xl bg-zinc-800 flex flex-col items-center justify-center">
+                <Image
+                  size={42}
+                  className="text-zinc-500"
+                />
 
-
-                <Image size={42} className="text-zinc-500"/>
-
-
-                <p className="text-zinc-500 mt-3">
-
-                  {exercise.image}
-
+                <p className="text-zinc-500 mt-2">
+                  Imagen del ejercicio
                 </p>
 
-
               </div>
-
 
 
 
@@ -148,9 +123,12 @@ export default function RoutineViewer({ day, routineId, setPage }) {
               <div className="mt-6">
 
 
-                <div className="flex items-center gap-2 mb-2">
+                <div className="flex items-center gap-2">
 
-                  <BookOpen size={18} className="text-green-500"/>
+                  <BookOpen
+                    size={18}
+                    className="text-green-500"
+                  />
 
                   <h3 className="font-bold">
                     Técnica
@@ -160,9 +138,10 @@ export default function RoutineViewer({ day, routineId, setPage }) {
 
 
 
-                <p className="text-zinc-400">
+                <p className="text-zinc-400 mt-2">
 
-                  {exercise.explanation}
+                  Mantén una postura correcta,
+                  controla el movimiento y evita usar impulso.
 
                 </p>
 
@@ -174,37 +153,31 @@ export default function RoutineViewer({ day, routineId, setPage }) {
 
 
 
-
               <div className="mt-6">
 
 
-                <div className="flex items-center gap-2 mb-2">
+                <div className="flex items-center gap-2">
 
-
-                  <TriangleAlert size={18} className="text-yellow-500"/>
-
+                  <TriangleAlert
+                    size={18}
+                    className="text-yellow-500"
+                  />
 
                   <h3 className="font-bold">
                     Errores comunes
                   </h3>
 
-
                 </div>
 
 
 
+                <ul className="text-zinc-400 mt-2 space-y-1">
 
-                <ul className="text-zinc-400 space-y-2">
+                  <li>• Usar demasiado impulso</li>
 
+                  <li>• Perder la postura</li>
 
-                  {exercise.mistakes.map((error,i)=>(
-
-                    <li key={i}>
-                      • {error}
-                    </li>
-
-                  ))}
-
+                  <li>• No controlar la bajada</li>
 
                 </ul>
 
@@ -219,33 +192,28 @@ export default function RoutineViewer({ day, routineId, setPage }) {
               <div className="mt-6">
 
 
-                <div className="flex items-center gap-2 mb-2">
+                <div className="flex items-center gap-2">
 
-
-                  <Wrench size={18} className="text-blue-400"/>
-
+                  <Wrench
+                    size={18}
+                    className="text-blue-400"
+                  />
 
                   <h3 className="font-bold">
                     Consejos
                   </h3>
 
-
                 </div>
 
 
 
+                <ul className="text-zinc-400 mt-2 space-y-1">
 
-                <ul className="text-zinc-400 space-y-2">
+                  <li>• Haz el movimiento lento</li>
 
+                  <li>• Aprieta el músculo objetivo</li>
 
-                  {exercise.tips.map((tip,i)=>(
-
-                    <li key={i}>
-                      • {tip}
-                    </li>
-
-                  ))}
-
+                  <li>• Prioriza técnica antes que peso</li>
 
                 </ul>
 
@@ -257,29 +225,11 @@ export default function RoutineViewer({ day, routineId, setPage }) {
             </div>
 
 
-          );
-
-
-        })}
+          ))}
 
 
 
-
-
-
-        <button
-
-          onClick={() => setPage("workout")}
-
-          className="w-full mt-8 bg-green-500 rounded-2xl py-4 font-bold flex justify-center items-center gap-2 hover:bg-green-600 transition"
-
-        >
-
-          <Play size={20}/>
-
-          Empezar entrenamiento
-
-        </button>
+        </div>
 
 
 

@@ -11,76 +11,111 @@ import BottomNav from "./components/BottomNav";
 
 export default function App() {
 
-
   const [page, setPage] = useState("home");
 
 
   let content;
 
 
+  switch(page) {
 
-  if (page === "workout") {
 
-    content = <Workout setPage={setPage} />;
+    case "workout":
+
+      content = <Workout setPage={setPage}/>;
+
+      break;
+
+
+
+    case "free":
+
+      content = <FreeWorkout setPage={setPage}/>;
+
+      break;
+
+
+
+    case "trainings":
+
+      content = <Trainings setPage={setPage}/>;
+
+      break;
+
+
+
+    case "routine-monday":
+
+      content = (
+        <RoutineViewer
+          day="Lunes"
+          setPage={setPage}
+        />
+      );
+
+      break;
+
+
+
+    case "routine-tuesday":
+
+      content = (
+        <RoutineViewer
+          day="Martes"
+          setPage={setPage}
+        />
+      );
+
+      break;
+
+
+
+    case "routine-wednesday":
+
+      content = (
+        <RoutineViewer
+          day="Miércoles"
+          setPage={setPage}
+        />
+      );
+
+      break;
+
+
+
+    case "routine-thursday":
+
+      content = (
+        <RoutineViewer
+          day="Jueves"
+          setPage={setPage}
+        />
+      );
+
+      break;
+
+
+
+    case "routine-friday":
+
+      content = (
+        <RoutineViewer
+          day="Viernes"
+          setPage={setPage}
+        />
+      );
+
+      break;
+
+
+
+    default:
+
+      content = (
+        <Home setPage={setPage}/>
+      );
 
   }
-
-
-  else if (page === "free") {
-
-    content = <FreeWorkout setPage={setPage} />;
-
-  }
-
-
-  else if (page === "trainings") {
-
-    content = <Trainings setPage={setPage} />;
-
-  }
-
-
-  else if (page.startsWith("routine-")) {
-
-
-    const id = page.replace("routine-", "");
-
-
-    const names = {
-
-      monday: "Lunes",
-      tuesday: "Martes",
-      wednesday: "Miércoles",
-      thursday: "Jueves",
-      friday: "Viernes",
-
-    };
-
-
-    content = (
-
-      <RoutineViewer
-
-        day={names[id]}
-
-        routineId={id}
-
-        setPage={setPage}
-
-      />
-
-    );
-
-
-  }
-
-
-  else {
-
-    content = <Home setPage={setPage} />;
-
-  }
-
 
 
 
@@ -96,15 +131,11 @@ export default function App() {
       {page !== "workout" && page !== "free" && (
 
         <BottomNav
-
           setPage={setPage}
-
           page={page}
-
         />
 
       )}
-
 
 
     </div>

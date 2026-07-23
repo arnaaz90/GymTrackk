@@ -7,16 +7,14 @@ import {
   House,
 } from "lucide-react";
 
-
 export default function Trainings({ setPage }) {
 
-
   const todayWorkout = {
-    id: "thursday",
-    day: "Jueves",
-    workout: "Espalda + Hombro",
-    exercises: 7,
-    sets: 24,
+    id: "friday",
+    day: "Viernes",
+    workout: "Brazos + Pecho",
+    exercises: 6,
+    sets: 18,
   };
 
 
@@ -64,13 +62,11 @@ export default function Trainings({ setPage }) {
         <PageHeader
           title="Entrenos"
           subtitle="Todo listo para entrenar"
-          icon={<Dumbbell size={30} />}
+          icon={<Dumbbell size={30}/>}
         />
 
 
-
         <div className="bg-gradient-to-br from-green-500 to-green-700 rounded-[32px] p-7 shadow-xl">
-
 
           <p className="text-sm uppercase opacity-80 font-semibold">
             Hoy
@@ -92,7 +88,6 @@ export default function Trainings({ setPage }) {
           </p>
 
 
-
           <div className="grid grid-cols-2 gap-3 mt-7">
 
 
@@ -100,26 +95,27 @@ export default function Trainings({ setPage }) {
               onClick={() => setPage("workout")}
               className="bg-white text-green-700 rounded-2xl py-3 font-bold flex justify-center items-center gap-2"
             >
+
               <Play size={18}/>
               Empezar
-            </button>
 
+            </button>
 
 
             <button
               onClick={() => setPage(`routine-${todayWorkout.id}`)}
               className="bg-white/20 rounded-2xl py-3 font-bold flex justify-center items-center gap-2"
             >
+
               <Eye size={18}/>
               Ver rutina
+
             </button>
 
 
           </div>
 
-
         </div>
-
 
 
 
@@ -129,18 +125,12 @@ export default function Trainings({ setPage }) {
 
 
 
-
-        {gymDays.map((item)=>(
-
+        {gymDays.map((item,index)=>(
 
           <button
-
-            key={item.id}
-
+            key={index}
             onClick={() => setPage(`routine-${item.id}`)}
-
             className="w-full bg-zinc-900 rounded-3xl p-5 mb-4 hover:bg-zinc-800 transition"
-
           >
 
 
@@ -150,11 +140,10 @@ export default function Trainings({ setPage }) {
               <div className="flex items-center gap-4">
 
 
-                <div className={`w-3 h-14 rounded-full ${item.color}`} />
+                <div className={`w-3 h-14 rounded-full ${item.color}`}/>
 
 
                 <div>
-
 
                   <h3 className="text-xl font-bold">
                     {item.day}
@@ -165,12 +154,10 @@ export default function Trainings({ setPage }) {
                     {item.workout}
                   </p>
 
-
                 </div>
 
 
               </div>
-
 
 
               <ChevronRight className="text-zinc-500"/>
@@ -192,8 +179,6 @@ export default function Trainings({ setPage }) {
         </h2>
 
 
-
-
         <button
           className="w-full bg-zinc-900 rounded-3xl p-5 hover:bg-zinc-800 transition"
         >
@@ -209,7 +194,6 @@ export default function Trainings({ setPage }) {
 
 
               <div>
-
 
                 <h3 className="text-xl font-bold">
                   Full Body
@@ -234,7 +218,6 @@ export default function Trainings({ setPage }) {
 
 
         </button>
-
 
 
       </div>
