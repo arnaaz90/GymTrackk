@@ -4,26 +4,23 @@ const routine = {
     name: "Espalda + Bíceps",
     exercises: [
       {
-        name: "Jalón al pecho",
-        muscle: "Espalda",
-        sets: 4,
-        reps: 12
-      },
+  id: "latPulldown",
+  sets: 4,
+  reps: 12
+},
       {
-        name: "Remo sentado en máquina",
-        muscle: "Espalda",
+  id: "seatedRow",
+  sets: 3,
+  reps: 12
+}
+,
+      {
+        id: "highRow",
         sets: 3,
         reps: 12
       },
       {
-        name: "Remo alto máquina",
-        muscle: "Espalda",
-        sets: 3,
-        reps: 12
-      },
-      {
-        name: "Face Pull",
-        muscle: "Espalda posterior",
+        id: "facePull",
         sets: 3,
         reps: 15
       },

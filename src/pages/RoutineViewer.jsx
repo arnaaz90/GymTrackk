@@ -1,4 +1,7 @@
 import PageHeader from "../components/PageHeader";
+import routine from "../data/routine";
+import exercises from "../data/exercises";
+
 import {
   ArrowLeft,
   Dumbbell,
@@ -7,116 +10,281 @@ import {
   TriangleAlert,
   Repeat,
   Play,
+  Wrench
 } from "lucide-react";
 
-export default function RoutineViewer({ day, setPage }) {
+
+export default function RoutineViewer({ day, routineId, setPage }) {
+
+
+  const workout = routine[routineId];
+
+
+  if (!workout) {
+
+    return (
+      <div className="p-6 text-white">
+        Rutina no encontrada
+      </div>
+    );
+
+  }
+
+
 
   return (
 
     <div className="min-h-screen bg-zinc-950 text-white p-6">
 
+
       <div className="max-w-md mx-auto">
 
+
+
         <button
+
           onClick={() => setPage("trainings")}
+
           className="flex items-center gap-2 text-zinc-400 hover:text-white transition mb-6"
+
         >
-          <ArrowLeft size={18} />
+
+          <ArrowLeft size={18}/>
+
           Volver
+
         </button>
 
+
+
+
+
         <PageHeader
+
           title={day}
-          subtitle="Rutina del día"
-          icon={<Dumbbell size={30} />}
+
+          subtitle={workout.name}
+
+          icon={<Dumbbell size={30}/>}
+
         />
 
-        <div className="bg-zinc-900 rounded-3xl p-6 mt-6">
 
-          <h2 className="text-2xl font-bold">
-            Jalón al pecho
-          </h2>
 
-          <p className="text-green-400 mt-2">
-            Espalda
-          </p>
 
-          <div className="mt-6 h-52 rounded-2xl bg-zinc-800 flex flex-col items-center justify-center">
 
-            <Image size={42} className="text-zinc-500" />
+        {workout.exercises.map((item,index)=>{
 
-            <p className="text-zinc-500 mt-3">
-              Aquí irá la imagen
-            </p>
 
-          </div>
+          const exercise = exercises[item.id];
 
-          <div className="mt-6">
 
-            <div className="flex items-center gap-2 mb-2">
 
-              <BookOpen size={18} className="text-green-500"/>
+          if(!exercise) return null;
 
-              <h3 className="font-bold">
-                Técnica
-              </h3>
+
+
+          return (
+
+
+            <div
+
+              key={index}
+
+              className="bg-zinc-900 rounded-3xl p-6 mt-6"
+
+            >
+
+
+
+              <h2 className="text-2xl font-bold">
+
+                {exercise.name}
+
+              </h2>
+
+
+
+              <p className="text-green-400 mt-2">
+
+                {exercise.primaryMuscle}
+
+              </p>
+
+
+
+
+
+              <p className="text-zinc-400 mt-2">
+
+                {item.sets} series · {item.reps} reps
+
+              </p>
+
+
+
+
+
+              <div className="mt-6 h-52 rounded-2xl bg-zinc-800 flex flex-col items-center justify-center">
+
+
+                <Image size={42} className="text-zinc-500"/>
+
+
+                <p className="text-zinc-500 mt-3">
+
+                  {exercise.image}
+
+                </p>
+
+
+              </div>
+
+
+
+
+
+
+              <div className="mt-6">
+
+
+                <div className="flex items-center gap-2 mb-2">
+
+                  <BookOpen size={18} className="text-green-500"/>
+
+                  <h3 className="font-bold">
+                    Técnica
+                  </h3>
+
+                </div>
+
+
+
+                <p className="text-zinc-400">
+
+                  {exercise.explanation}
+
+                </p>
+
+
+              </div>
+
+
+
+
+
+
+
+              <div className="mt-6">
+
+
+                <div className="flex items-center gap-2 mb-2">
+
+
+                  <TriangleAlert size={18} className="text-yellow-500"/>
+
+
+                  <h3 className="font-bold">
+                    Errores comunes
+                  </h3>
+
+
+                </div>
+
+
+
+
+                <ul className="text-zinc-400 space-y-2">
+
+
+                  {exercise.mistakes.map((error,i)=>(
+
+                    <li key={i}>
+                      • {error}
+                    </li>
+
+                  ))}
+
+
+                </ul>
+
+
+              </div>
+
+
+
+
+
+
+              <div className="mt-6">
+
+
+                <div className="flex items-center gap-2 mb-2">
+
+
+                  <Wrench size={18} className="text-blue-400"/>
+
+
+                  <h3 className="font-bold">
+                    Consejos
+                  </h3>
+
+
+                </div>
+
+
+
+
+                <ul className="text-zinc-400 space-y-2">
+
+
+                  {exercise.tips.map((tip,i)=>(
+
+                    <li key={i}>
+                      • {tip}
+                    </li>
+
+                  ))}
+
+
+                </ul>
+
+
+              </div>
+
+
 
             </div>
 
-            <p className="text-zinc-400">
-              Mantén el pecho arriba y lleva la barra
-              hacia la parte superior del pecho sin
-              balancear el cuerpo.
-            </p>
 
-          </div>
+          );
 
-          <div className="mt-6">
 
-            <div className="flex items-center gap-2 mb-2">
+        })}
 
-              <TriangleAlert
-                size={18}
-                className="text-yellow-500"
-              />
 
-              <h3 className="font-bold">
-                Errores comunes
-              </h3>
 
-            </div>
 
-            <p className="text-zinc-400">
-              No tires con impulso ni encorves la
-              espalda durante el movimiento.
-            </p>
 
-          </div>
 
-          <button
-            className="w-full mt-8 bg-zinc-800 rounded-2xl py-4 font-bold flex justify-center items-center gap-2 hover:bg-zinc-700 transition"
-          >
+        <button
 
-            <Repeat size={20} />
+          onClick={() => setPage("workout")}
 
-            Cambiar ejercicio
+          className="w-full mt-8 bg-green-500 rounded-2xl py-4 font-bold flex justify-center items-center gap-2 hover:bg-green-600 transition"
 
-          </button>
+        >
 
-          <button
-            onClick={() => setPage("workout")}
-            className="w-full mt-4 bg-green-500 rounded-2xl py-4 font-bold flex justify-center items-center gap-2 hover:bg-green-600 transition"
-          >
+          <Play size={20}/>
 
-            <Play size={20} />
+          Empezar entrenamiento
 
-            Empezar entrenamiento
+        </button>
 
-          </button>
 
-        </div>
 
       </div>
+
 
     </div>
 

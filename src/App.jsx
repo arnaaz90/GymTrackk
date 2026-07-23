@@ -1,15 +1,16 @@
-import RoutineViewer from "./pages/RoutineViewer";
 import { useState } from "react";
 
 import Home from "./pages/Home";
 import Workout from "./pages/Workout";
 import FreeWorkout from "./pages/FreeWorkout";
 import Trainings from "./pages/Trainings";
+import RoutineViewer from "./pages/RoutineViewer";
 
 import BottomNav from "./components/BottomNav";
 
 
 export default function App() {
+
 
   const [page, setPage] = useState("home");
 
@@ -17,86 +18,93 @@ export default function App() {
   let content;
 
 
-  switch(page){
 
-  case "workout":
-    content = <Workout setPage={setPage}/>;
-    break;
+  if (page === "workout") {
 
-  case "free":
-    content = <FreeWorkout setPage={setPage}/>;
-    break;
+    content = <Workout setPage={setPage} />;
 
-  case "trainings":
-    content = <Trainings setPage={setPage}/>;
-    break;
+  }
 
-  case "routine-monday":
+
+  else if (page === "free") {
+
+    content = <FreeWorkout setPage={setPage} />;
+
+  }
+
+
+  else if (page === "trainings") {
+
+    content = <Trainings setPage={setPage} />;
+
+  }
+
+
+  else if (page.startsWith("routine-")) {
+
+
+    const id = page.replace("routine-", "");
+
+
+    const names = {
+
+      monday: "Lunes",
+      tuesday: "Martes",
+      wednesday: "Miércoles",
+      thursday: "Jueves",
+      friday: "Viernes",
+
+    };
+
+
     content = (
+
       <RoutineViewer
-        day="Lunes"
+
+        day={names[id]}
+
+        routineId={id}
+
         setPage={setPage}
+
       />
+
     );
-    break;
 
-  case "routine-tuesday":
-    content = (
-      <RoutineViewer
-        day="Martes"
-        setPage={setPage}
-      />
-    );
-    break;
 
-  case "routine-wednesday":
-    content = (
-      <RoutineViewer
-        day="Miércoles"
-        setPage={setPage}
-      />
-    );
-    break;
+  }
 
-  case "routine-thursday":
-    content = (
-      <RoutineViewer
-        day="Jueves"
-        setPage={setPage}
-      />
-    );
-    break;
 
-  case "routine-friday":
-    content = (
-      <RoutineViewer
-        day="Viernes"
-        setPage={setPage}
-      />
-    );
-    break;
+  else {
 
-  default:
-    content = <Home setPage={setPage}/>;
+    content = <Home setPage={setPage} />;
 
-}
+  }
+
+
 
 
   return (
 
     <div className="min-h-screen bg-zinc-950 text-white pb-28">
 
+
       {content}
+
 
 
       {page !== "workout" && page !== "free" && (
 
         <BottomNav
+
           setPage={setPage}
+
           page={page}
+
         />
 
       )}
+
 
 
     </div>
