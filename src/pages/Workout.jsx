@@ -28,7 +28,13 @@ export default function Workout({ setPage }) {
   const [time, setTime] = useState(60);
 
 
-  const current = workout.exercises[exercise];
+  import exercises from "../data/exercises";
+
+const currentData = exercises[workout.exercises[exercise].id];
+const current = {
+  ...workout.exercises[exercise],
+  ...currentData,
+};
 
 
   const totalSets = workout.exercises.reduce(
