@@ -1,29 +1,35 @@
-
 const back = {
 
   latPulldown: {
     id: "latPulldown",
     name: "Jalón al pecho",
+
     primaryMuscle: "Espalda",
     secondaryMuscle: "Bíceps",
+
     equipment: "Polea",
+    machine: "Polea alta",
+    grip: "Ancho",
+
     difficulty: "Principiante",
 
     image: "lat-pulldown.png",
 
     explanation:
-      "Baja la barra hacia la parte superior del pecho manteniendo el pecho arriba y los hombros abajo.",
+      "Siéntate con las piernas sujetas bajo los apoyos. Agarra la barra con un agarre ancho y baja la barra hasta la parte superior del pecho llevando los codos hacia abajo. Después vuelve lentamente a la posición inicial.",
 
     mistakes: [
       "Balancear el cuerpo",
       "Llevar la barra detrás del cuello",
+      "Encoger los hombros",
       "No controlar la subida"
     ],
 
     tips: [
-      "Saca pecho",
+      "Mantén el pecho arriba",
       "Aprieta la espalda al bajar",
-      "Controla el movimiento"
+      "Controla la subida",
+      "No uses impulso"
     ],
 
     alternatives: [
@@ -35,27 +41,34 @@ const back = {
 
   seatedRow: {
     id: "seatedRow",
-    name: "Remo sentado en máquina",
+    name: "Remo sentado",
+
     primaryMuscle: "Espalda",
     secondaryMuscle: "Bíceps",
+
     equipment: "Máquina",
+    machine: "Remo sentado",
+    grip: "Neutro",
+
     difficulty: "Principiante",
 
     image: "seated-row.png",
 
     explanation:
-      "Lleva los codos hacia atrás juntando los omóplatos sin mover el tronco.",
+      "Siéntate con la espalda recta. Tira de las asas hacia el abdomen llevando los codos hacia atrás mientras juntas los omóplatos. Regresa lentamente.",
 
     mistakes: [
+      "Mover el tronco",
       "Curvar la espalda",
-      "Mover todo el cuerpo",
-      "No completar el recorrido"
+      "No juntar los omóplatos",
+      "Usar impulso"
     ],
 
     tips: [
       "Pecho arriba",
-      "Aprieta la espalda",
-      "Controla la vuelta"
+      "Espalda recta",
+      "Movimiento lento",
+      "Aprieta la espalda al final"
     ],
 
     alternatives: [
@@ -66,66 +79,119 @@ const back = {
 
   highRow: {
     id: "highRow",
-    name: "Remo alto máquina",
+    name: "Remo alto",
+
     primaryMuscle: "Espalda",
     secondaryMuscle: "Bíceps",
+
     equipment: "Máquina",
+    machine: "High Row",
+
+    grip: "Neutro",
+
     difficulty: "Intermedio",
 
     image: "high-row.png",
 
     explanation:
-      "Tira de las asas hacia el torso manteniendo el pecho abierto.",
+      "Empuja el pecho contra el apoyo y tira de las asas hacia ti llevando los codos hacia atrás. Mantén siempre el control del movimiento.",
 
     mistakes: [
-      "Encoger hombros",
-      "Usar impulso",
-      "Recorrido incompleto"
+      "Encoger los hombros",
+      "Separar el pecho del apoyo",
+      "Mover todo el cuerpo"
     ],
 
     tips: [
-      "Movimiento lento",
-      "Aprieta la espalda",
-      "No arquees la espalda"
+      "Mantén el pecho apoyado",
+      "Aprieta fuerte la espalda",
+      "No uses impulso"
     ],
 
     alternatives: [
-      "seatedRow",
-      "latPulldown"
+      "latPulldown",
+      "seatedRow"
     ]
   },
 
   pullOver: {
     id: "pullOver",
-    name: "Pullover en polea",
+
+    name: "Pullover",
+
     primaryMuscle: "Espalda",
+
     secondaryMuscle: "Dorsal",
+
     equipment: "Polea",
+
+    machine: "Polea alta",
+
+    grip: "Recto",
+
     difficulty: "Intermedio",
 
     image: "pullover.png",
 
     explanation:
-      "Empuja la barra hacia abajo con los brazos casi estirados usando la espalda.",
+      "Con los brazos casi estirados baja la barra desde la altura de la cabeza hasta los muslos usando únicamente la espalda.",
 
     mistakes: [
       "Doblar demasiado los brazos",
-      "Usar impulso",
-      "Mover el tronco"
+      "Mover el tronco",
+      "Usar impulso"
     ],
 
     tips: [
       "Brazos casi rectos",
-      "Controla la subida",
-      "Aprieta el dorsal"
+      "Movimiento controlado",
+      "Aprieta el dorsal abajo"
     ],
 
     alternatives: [
       "latPulldown"
+    ]
+  },
+
+  facePull: {
+    id: "facePull",
+
+    name: "Face Pull",
+
+    primaryMuscle: "Hombro posterior",
+
+    secondaryMuscle: "Trapecio",
+
+    equipment: "Polea",
+
+    machine: "Polea alta",
+
+    grip: "Cuerda",
+
+    difficulty: "Intermedio",
+
+    image: "face-pull.png",
+
+    explanation:
+      "Tira de la cuerda hacia la cara separando las manos al final del recorrido mientras mantienes los codos altos.",
+
+    mistakes: [
+      "Bajar los codos",
+      "Usar demasiado peso",
+      "Mover la espalda"
+    ],
+
+    tips: [
+      "Movimiento lento",
+      "Aprieta atrás",
+      "No balancees el cuerpo"
+    ],
+
+    alternatives: [
+      "rearDeltMachine"
     ]
   }
 
 };
 
 export default back;
-

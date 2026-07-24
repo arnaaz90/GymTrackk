@@ -2,36 +2,127 @@ const chest = {
 
   chestPress: {
     id: "chestPress",
+
     name: "Press pecho máquina",
+
     primaryMuscle: "Pecho",
+
+    secondaryMuscle: "Tríceps",
+
+    equipment: "Máquina",
+
+    machine: "Chest Press",
+
+    grip: "Neutro",
+
+    difficulty: "Principiante",
+
     image: "chest-press.png",
-    explanation: "Empuja la máquina controlando el movimiento y manteniendo los hombros atrás.",
+
+    explanation:
+      "Empuja las asas hacia delante hasta extender casi completamente los brazos. Después vuelve lentamente sin dejar que el peso golpee.",
+
     mistakes: [
-      "Separar demasiado los hombros",
-      "Usar impulso"
+      "Bloquear completamente los codos",
+      "Levantar la espalda del respaldo",
+      "Bajar demasiado rápido"
     ],
+
     tips: [
-      "Pecho arriba",
-      "Aprieta al final"
+      "Mantén la espalda pegada",
+      "Saca pecho",
+      "Controla la bajada",
+      "No uses impulso"
     ],
-    alternatives: []
+
+    alternatives: [
+      "inclinePress",
+      "pecDeck"
+    ]
   },
 
-  chestFly: {
-    id: "chestFly",
+
+
+  pecDeck: {
+    id: "pecDeck",
+
     name: "Aperturas máquina",
+
     primaryMuscle: "Pecho",
-    image: "chest-fly.png",
-    explanation: "Junta los brazos controlando la apertura y manteniendo tensión.",
+
+    secondaryMuscle: "Hombro anterior",
+
+    equipment: "Máquina",
+
+    machine: "Pec Deck",
+
+    grip: "Neutro",
+
+    difficulty: "Principiante",
+
+    image: "pec-deck.png",
+
+    explanation:
+      "Junta los brazos delante del pecho manteniendo una ligera flexión en los codos y vuelve lentamente.",
+
     mistakes: [
-      "Ir demasiado rápido",
-      "Mover los hombros"
+      "Abrir demasiado los brazos",
+      "Mover el tronco",
+      "Golpear los topes"
     ],
+
     tips: [
-      "Controla la bajada",
-      "Aprieta el pecho"
+      "Movimiento lento",
+      "Aprieta el pecho al cerrar",
+      "No rebotes"
     ],
-    alternatives: []
+
+    alternatives: [
+      "chestPress",
+      "inclinePress"
+    ]
+  },
+
+
+
+  inclinePress: {
+    id: "inclinePress",
+
+    name: "Press inclinado máquina",
+
+    primaryMuscle: "Pecho superior",
+
+    secondaryMuscle: "Tríceps",
+
+    equipment: "Máquina",
+
+    machine: "Incline Press",
+
+    grip: "Neutro",
+
+    difficulty: "Intermedio",
+
+    image: "incline-press.png",
+
+    explanation:
+      "Empuja las asas hacia arriba y delante manteniendo el pecho elevado y la espalda apoyada.",
+
+    mistakes: [
+      "Separar la espalda",
+      "Bloquear codos",
+      "Usar demasiado peso"
+    ],
+
+    tips: [
+      "Controla el recorrido",
+      "Aprieta arriba",
+      "Mantén el pecho fuera"
+    ],
+
+    alternatives: [
+      "chestPress",
+      "pecDeck"
+    ]
   }
 
 };

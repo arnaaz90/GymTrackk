@@ -8,135 +8,89 @@ import RoutineViewer from "./pages/RoutineViewer";
 
 import BottomNav from "./components/BottomNav";
 
-
 export default function App() {
 
   const [page, setPage] = useState("home");
 
-
   let content;
 
-
-  switch(page) {
-
+  switch (page) {
 
     case "workout":
-
-      content = <Workout setPage={setPage}/>;
-
+      content = <Workout setPage={setPage} />;
       break;
-
-
 
     case "free":
-
-      content = <FreeWorkout setPage={setPage}/>;
-
+      content = <FreeWorkout setPage={setPage} />;
       break;
-
-
 
     case "trainings":
-
-      content = <Trainings setPage={setPage}/>;
-
+      content = <Trainings setPage={setPage} />;
       break;
-
-
 
     case "routine-monday":
-
       content = (
         <RoutineViewer
-          day="Lunes"
+          day="latPulldown"
           setPage={setPage}
         />
       );
-
       break;
-
-
 
     case "routine-tuesday":
-
       content = (
         <RoutineViewer
-          day="Martes"
+          day="chestPress"
           setPage={setPage}
         />
       );
-
       break;
-
-
 
     case "routine-wednesday":
-
       content = (
         <RoutineViewer
-          day="Miércoles"
+          day="legPress"
           setPage={setPage}
         />
       );
-
       break;
-
-
 
     case "routine-thursday":
-
       content = (
         <RoutineViewer
-          day="Jueves"
+          day="latPulldown"
           setPage={setPage}
         />
       );
-
       break;
-
-
 
     case "routine-friday":
-
       content = (
         <RoutineViewer
-          day="Viernes"
+          day="bicepsCurl"
           setPage={setPage}
         />
       );
-
       break;
 
-
-
     default:
-
-      content = (
-        <Home setPage={setPage}/>
-      );
+      content = <Home setPage={setPage} />;
+      break;
 
   }
-
-
 
   return (
 
     <div className="min-h-screen bg-zinc-950 text-white pb-28">
 
-
       {content}
 
-
-
       {page !== "workout" && page !== "free" && (
-
         <BottomNav
           setPage={setPage}
           page={page}
         />
-
       )}
-
 
     </div>
 
